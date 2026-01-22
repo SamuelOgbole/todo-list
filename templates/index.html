@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Todo List Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Todo List Management System</h1>
+        <form method="POST">
+            <input type="text" name="task" placeholder="Add a new task" required>
+            <button type="submit">Add Task</button>
+        </form>
+      <ul>
+    {% for t in tasks %}
+    <li class="{{ 'completed' if t.completed else '' }}">
+        {{ t.task }}
+
+        {% if not t.completed %}
+        <a href="{{ url_for('complete', task_id=loop.index0) }}">Complete</a>
+        {% endif %}
+
+        <a href="{{ url_for('delete', task_id=loop.index0) }}">Delete</a>
+    </li>
+    {% endfor %}
+</ul>
+
+    </div>
+</body>
+</html>
